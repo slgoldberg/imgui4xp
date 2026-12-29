@@ -19,6 +19,7 @@ env:
 jobs:
   build:
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -52,7 +53,7 @@ jobs:
 
       - name: Build
         working-directory: ${{github.workspace}}/src
-        run: cmake --build ${{github.workspace}}/build --config ${{env.BUILD_TYPE}}
+        run: cmake --build ${{github.workspace}}/build --config ${{env.BUILD_TYPE}} --parallel 4
 
       - name: Test
         working-directory: ${{github.workspace}}/build
